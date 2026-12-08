@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Organisez vos études avec TeamFlow-Academic"><title>TeamFlow Academic</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Écran public : les formulaires sont gérés par auth.js et n'enregistrent aucun secret côté navigateur. -->
+  <section id="auth-view" class="auth-wrap">
+    <div class="auth-card"><div class="brand-mark">T</div><p class="eyebrow">ESPACE ÉTUDIANT</p><h1>TeamFlow<span>.</span></h1><p class="muted">Une vue claire sur vos études.</p>
+      <div class="auth-tabs"><button class="tab active" data-auth="login">Connexion</button><button class="tab" data-auth="register">Créer un compte</button></div>
+      <form id="auth-form"><label id="name-field" class="hidden">Nom complet<input name="full_name" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Mot de passe<input name="password" type="password" minlength="10" required autocomplete="current-password"></label><button class="button primary full" id="auth-submit">Se connecter</button></form><p id="auth-error" class="error" role="status"></p>
+    </div>
+  </section>
+  <!-- Application privée : navigation, contenu et modale sont actualisés par JavaScript. -->
+  <div id="app-view" class="layout hidden">
+    <aside class="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark small">T</span><span>TeamFlow<small>ACADEMIC</small></span></a>
+      <p class="nav-label">WORKSPACE</p><nav><!-- Liens de navigation des vues principales -->
+        <a href="#dashboard" data-page="dashboard">◫ <span>Dashboard</span></a><a href="#tasks" data-page="tasks">▤ <span>My Tasks</span></a><a href="#projects" data-page="projects">▧ <span>Group Projects</span></a><a href="#join" data-page="join">＋ <span>Join a Project</span></a></nav>
+      <div class="sidebar-bottom"><div class="user-mini"><span class="avatar">A</span><span id="user-name">Étudiant</span></div><button id="logout-button" class="logout">↪ Déconnexion</button></div>
+    </aside>
+    <main class="main"><header class="topbar"><div><span class="eyebrow" id="crumb">ESPACE DE TRAVAIL</span><h1 id="page-title">Dashboard</h1></div><div class="topbar-actions"><button id="notification-toggle" class="notification-toggle" aria-label="Notifications">♧ <span id="notification-count" class="notification-count hidden">0</span></button><div class="today" id="today"></div></div></header>
+      <div id="notification-panel" class="notification-panel hidden"></div><div id="notice" role="status"></div><section id="page-content"></section>
+    </main>
+  </div>
+  <!-- Modale réutilisée pour créer et modifier une tâche ou un projet. -->
+  <dialog id="edit-dialog"><form id="edit-form" method="dialog"><div class="modal-head"><div><span class="eyebrow">FORMULAIRE</span><h2 id="modal-title">Nouvel élément</h2></div><button type="button" class="icon-button" id="close-modal" aria-label="Fermer">×</button></div><div id="modal-fields"></div><div class="modal-actions"><button type="button" class="button ghost" id="cancel-modal">Annuler</button><button class="button primary">Enregistrer</button></div></form></dialog>
+  <script src="/js/api.js"></script><script src="/js/ui.js"></script><script src="/js/auth.js"></script><script src="/js/tasks.js"></script><script src="/js/projects.js"></script><script src="/js/dashboard.js"></script>
+</body></html>

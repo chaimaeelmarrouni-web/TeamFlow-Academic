@@ -1,0 +1,50 @@
+# Configuration locale; seul le modèle sans secret est suivi.
+.env
+.env.*
+!.env.example
+
+# Bases SQLite locales et fichiers temporaires associés.
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Sauvegardes locales générées par Codex.
+.codex-backups/
+
+# Environnements et fichiers générés par Python.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+tests/.test-data/
+
+# Couverture et journaux locaux.
+.coverage
+coverage.xml
+htmlcov/
+*.log
+/logs/
+
+# Fichiers temporaires et éditeur.
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+/tmp/
+
+# Fichiers générés par les systèmes d'exploitation.
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# Données Redis locales éventuellement créées pendant le développement.
+dump.rdb
+appendonly.aof
