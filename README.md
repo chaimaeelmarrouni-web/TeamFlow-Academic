@@ -2,47 +2,77 @@
 
 Plateforme pédagogique de gestion d'études et de collaboration en équipe. Le navigateur utilise HTML/CSS/JavaScript Vanilla, l'API FastAPI valide les échanges, SQLite conserve les données et Redis peut accélérer le tableau de bord ou diffuser des événements.
 
-## Installation pour l'équipe
+## Prérequis communs
 
-Prérequis vérifiés par le script de lancement : macOS, Python 3.10 ou plus récent, Bash et `lsof`. Git est nécessaire pour cloner le dépôt.
+- Git pour cloner le dépôt.
+- Python 3.10 ou plus récent.
+- Une connexion Internet lors du premier lancement pour installer les dépendances Python.
+- Redis est facultatif : les fonctions principales restent disponibles sans serveur Redis.
+
+## macOS
+
+Le lanceur macOS requiert Bash et `lsof` pour vérifier les ports. Depuis Terminal :
 
 ```bash
-git clone URL_GITHUB_DU_GROUPE
+git clone https://github.com/chaimaeelmarrouni-web/TeamFlow-Academic.git
 cd TeamFlow-Academic
 cp .env.example .env
 ./start.sh
 ```
 
-Remplacez `URL_GITHUB_DU_GROUPE` par l'URL fournie par le responsable du dépôt. Chaque membre crée ainsi son propre `.env` local ; ce fichier n'est pas versionné. Le script crée `.venv` si nécessaire, installe les dépendances de `requirements.txt`, puis démarre l'interface et l'API.
+`start.sh` crée `.venv` si nécessaire, installe `requirements.txt` et démarre le frontend ainsi que FastAPI.
 
-À la première exécution, FastAPI appelle `initialize_database()` et crée les tables dans le fichier local `data/teamflow_academic.db`, selon `DATABASE_PATH` dans `.env`. Ce fichier SQLite n'est pas inclus dans Git. Chaque membre dispose donc de sa propre base et crée son compte depuis l'écran d'inscription ; aucun compte ni donnée de développement n'est partagé par le dépôt.
+## Windows 10/11
+
+Installez Python 3.10+ (avec le lanceur `py`) et Git. Le script PowerShell lit le `.env`, crée `.venv` si nécessaire, installe les dépendances et démarre les deux serveurs :
+
+```powershell
+git clone https://github.com/chaimaeelmarrouni-web/TeamFlow-Academic.git
+Set-Location TeamFlow-Academic
+Copy-Item .env.example .env
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
+```
+
+La politique d'exécution est contournée uniquement pour ce processus PowerShell ; aucun réglage système n'est modifié. Arrêtez l'application avec Ctrl+C. Le script ne termine que ses propres processus.
+
+## Configuration locale et base SQLite
+
+Chaque membre crée son propre `.env` depuis `.env.example`; `.env` n'est pas versionné. Le script le crée aussi automatiquement s'il est absent. Le modèle contient les ports fixes, `REDIS_URL`, `COOKIE_SECURE` et `DATABASE_PATH` sans identifiants réels.
+
+À la première exécution, FastAPI appelle `initialize_database()` et crée les tables absentes dans `data/teamflow_academic.db`. La base locale n'est pas partagée par Git et n'est ni supprimée ni réinitialisée par les scripts de démarrage. Chaque membre crée son propre compte depuis l'application.
+
+## Adresses et ports
+
+- Frontend : http://127.0.0.1:3010
+- API FastAPI : http://127.0.0.1:8010
+- Documentation technique : http://127.0.0.1:8010/docs
+- Redis facultatif : `redis://127.0.0.1:6380/0`
+
+Les ports 8010 et 3010 sont vérifiés avant le lancement. En cas de conflit, le script s'arrête sans arrêter le processus qui utilise déjà le port.
 
 ## Redis facultatif
 
-Redis n'est pas nécessaire pour utiliser les fonctions principales : le tableau de bord retombe sur ses requêtes SQLite si Redis est indisponible. Pour tester le cache et Pub/Sub, installez un serveur Redis local séparément puis lancez-le sur le port configuré :
+L'application reste utilisable sans installer ni démarrer Redis ; SQLite demeure la source permanente des données. Pour tester le cache et Pub/Sub, installez un serveur Redis séparément et lancez-le sur le port 6380. Sur les systèmes fournissant `redis-server`, la commande est :
 
-```bash
+```text
 redis-server --port 6380
 ```
 
-Gardez ce terminal ouvert. L'application utilise alors `REDIS_URL=redis://127.0.0.1:6380/0`. Aucune configuration Redis ne doit être ajoutée au dépôt pour une installation locale.
+Gardez le serveur Redis dans son propre terminal. Le backend utilise alors `REDIS_URL=redis://127.0.0.1:6380/0`.
 
-## Adresses locales
+## Tests
 
-- Interface : http://127.0.0.1:3010
-- API FastAPI : http://127.0.0.1:8010
-- Documentation technique Swagger : http://127.0.0.1:8010/docs
-- Redis facultatif : `127.0.0.1:6380`
-
-Le script vérifie les ports 8010 et 3010 avant de lancer l'application et ne termine aucun processus déjà présent.
-
-## Fonctions principales
-
-Les tâches personnelles restent privées dans `tasks`. Les tâches de groupe vivent dans `project_tasks` et ne sont accessibles qu'aux membres. Les propriétaires peuvent inviter des comptes avec un code aléatoire à durée limitée. Les rôles Owner et Member sont vérifiés par l'API. Notifications et activités sont stockées dans SQLite.
-
-Consultez les guides dans `docs/` pour comprendre le schéma, les permissions, les parcours et l'intégration Redis. Les tests isolés se lancent après installation avec :
+macOS :
 
 ```bash
 source .venv/bin/activate
 pytest -q
 ```
+
+Windows PowerShell :
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Consultez `docs/` pour le schéma, les permissions, la collaboration et l'intégration Redis.
